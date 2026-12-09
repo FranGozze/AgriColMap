@@ -116,8 +116,6 @@ void PointCloudAligner::getMatches(const std::string& cloud1_name, const std::st
         mode = 0; // With Erosion 3x3
     else if(matchingMode >= 28 && matchingMode <= 30)
         mode = 1; // With Erosion 3x3 Enhanced
-    else if(matchingMode == 31)
-        mode = 2; // NFDI
     // std::cerr << FBLU("Soil Image Mode: ") << mode << "\n";
     img1Soil.imcopy( ERMap[cloud1_name]->getSoilImg(mode) );
     img2Soil.imcopy( ERMap[cloud2_name]->getSoilImg(mode) );

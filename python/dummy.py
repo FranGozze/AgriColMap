@@ -98,6 +98,10 @@ while True:
         feat_exg = methods[12](img_exg)
         feat_elev = methods[12](img_elev)
         feat_soil = methods[12](img_soil)
+    elif id_method == 31:
+        feat_exg = methods[12](img_exg)
+        feat_elev = np.zeros((H, W, 33), dtype=np.float32)
+        feat_soil = np.zeros((H, W, 104), dtype=np.float32)
     # ---- OPTIONAL: convert to uint8 here (faster) ----
     feat_exg = np.clip(feat_exg * 255, 0, 255).astype(np.uint8)
     feat_elev = feat_elev.astype(np.uint8)
