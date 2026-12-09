@@ -116,6 +116,8 @@ void PointCloudAligner::getMatches(const std::string& cloud1_name, const std::st
         mode = 0; // With Erosion 3x3
     else if(matchingMode >= 28 && matchingMode <= 30)
         mode = 1; // With Erosion 3x3 Enhanced
+    else if(matchingMode == 31)
+        mode = 2; // NFDI
     // std::cerr << FBLU("Soil Image Mode: ") << mode << "\n";
     img1Soil.imcopy( ERMap[cloud1_name]->getSoilImg(mode) );
     img2Soil.imcopy( ERMap[cloud2_name]->getSoilImg(mode) );
@@ -204,8 +206,8 @@ void PointCloudAligner::showDOFCorrespondeces(const int& len, const std::string&
                       cv::Point(filteredMatches[4*i + 2]+size.width, filteredMatches[4*i + 3]),
                       cv::Scalar(0, 255, 0));
 
-    cv::circle(drawImg, cv::Point2f(_size.width/2.0, _size.height/2.0), 10, cv::Scalar(255,255,255), -1);
-    cv::circle(drawImg, cv::Point2f(_size.width/2.0 + _size.width, _size.height/2.0), 10, cv::Scalar(255,255,255), -1);
+    // cv::circle(drawImg, cv::Point2f(_size.width/2.0, _size.height/2.0), 10, cv::Scalar(255,255,255), -1);
+    // cv::circle(drawImg, cv::Point2f(_size.width/2.0 + _size.width, _size.height/2.0), 10, cv::Scalar(255,255,255), -1);
     cv::Mat drawImgRes;
     cv::resize(drawImg, drawImgRes, cv::Size( 2000, 1000 ) );
 

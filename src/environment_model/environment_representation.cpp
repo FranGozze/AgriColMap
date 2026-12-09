@@ -119,6 +119,7 @@ void EnvironmentRepresentation::computeMMGridMap(const bool &erodeSoilMap)
     rgbImg = cv::Mat(cv::Size(_height, _width), CV_8UC3, cv::Scalar(0, 0, 0));
     soilImg_WE = cv::Mat(cv::Size(_height, _width), CV_8UC1, cv::Scalar(0));
     soilImg_WE_Enhanced = cv::Mat(cv::Size(_height, _width), CV_8UC1, cv::Scalar(0)); // With Erosion
+    nfdiImg = cv::Mat(cv::Size(_height, _width), CV_8UC1, cv::Scalar(0));
     cv::Mat soilImg = cv::Mat(cv::Size(_height, _width), CV_8UC1, cv::Scalar(0)); 
     int iter = 0;
     for (unsigned int r = 0; r < _height; ++r)
@@ -131,13 +132,14 @@ void EnvironmentRepresentation::computeMMGridMap(const bool &erodeSoilMap)
             int ExG = computeExGforXYZRGBPoint(pt);
             int ExBr = computeExBrforXYZRGBPoint(pt);
             exgImg.at<uchar>(c, r) = static_cast<uchar>(std::max(0, ExG));
-            soilImg.at<uchar>(c, r) = static_cast<uchar>(std::max(0, ExBr));
+            soilImg.at<uchar>(c, r) = static_cast<uchar>(std::max(0, ExBr));        
                 // (ExG < 0) ? 255 : 0;
                 // static_cast<uchar>(std::abs(std::max(0, ExBr)));
 
             // soilImg.at<cv::Vec3b>(c,r)[0] = (ExG < 0) ? pt.b : 0;
             // soilImg.at<cv::Vec3b>(c,r)[1] = (ExG < 0) ? pt.g : 0;
             // soilImg.at<cv::Vec3b>(c,r)[2] = (ExG < 0) ? pt.r : 0;
+            nfdiImg.at<uchar>(c, r) = static_cast<uchar>(std::max(0, ExG - ExBr));
             exgImgColor.at<cv::Vec3b>(c, r)[1] = static_cast<uchar>(ExG);
             elevImg.at<uchar>(c, r) = static_cast<uchar>(altitude_scale * (pt.z - minPt.z));
             xyzImg.at<cv::Vec3f>(c, r)[0] = pt.x;

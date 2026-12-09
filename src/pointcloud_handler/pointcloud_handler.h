@@ -104,6 +104,8 @@ class PointCloudHandler{
                 case 29: return "ExG-Soil-Enhanced-Erosion3x3-Daisy-Gabor-W" + getSoilWeightString();
                 case 30: return "ExG-Elev-Soil-Enhanced-Erosion3x3-Daisy-Gabor-W" + getSoilWeightString();
 
+                case 31: return "NFDI-Daisy-Gabor";                                
+
                 default: return "UNKWON";
             }
         }

@@ -28,6 +28,7 @@ class EnvironmentRepresentation{
         inline cv::Mat getSoilImg(int mode = 0){ switch(mode){
             case 0: return soilImg_WE; // With Erosion 3x3
             case 1: return soilImg_WE_Enhanced; // With Erosion 5x5
+            case 2: return nfdiImg; // NFDI
             default: return soilImg_WE;
         } };
 
@@ -46,6 +47,6 @@ class EnvironmentRepresentation{
         PCLptXYZRGB minPt, maxPt;
         float _square_size, x_coord, y_coord;
         cv::Mat exgImg, elevImg, xyzImg, xyzImgUChar, exgImgColor, rgbImg;
-        cv::Mat soilImg_WE, soilImg_WE_Enhanced;
+        cv::Mat soilImg_WE, soilImg_WE_Enhanced, nfdiImg;
         int altitude_scale;
 };
