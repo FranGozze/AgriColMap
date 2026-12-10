@@ -119,6 +119,11 @@ void PointCloudAligner::getMatches(const std::string& cloud1_name, const std::st
     // std::cerr << FBLU("Soil Image Mode: ") << mode << "\n";
     img1Soil.imcopy( ERMap[cloud1_name]->getSoilImg(mode) );
     img2Soil.imcopy( ERMap[cloud2_name]->getSoilImg(mode) );
+
+    if(matchingMode == 31){
+        img1Soil.imcopy( ERMap[cloud1_name]->getSoilImg(2) );
+        img2Soil.imcopy( ERMap[cloud2_name]->getSoilImg(2) );
+    }
     
     // cv::Size draw_img_size( _size.width*2, _size.height );
     // cv::Mat drawImg( draw_img_size, CV_8UC1, cv::Scalar(255) );
